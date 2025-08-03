@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading - Portfolio</title>
+
+    <!-- 外部ライブラリ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ローディング画面専用スタイル -->
+    <style>
+      /* 基本レイアウト */
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #8b8b8b;
+        font-family: "HanziPen TC", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 100vh;
+        transition: max-height 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden; /* 初期状態ではスクロール無効 */
+      }
+
+      /* スクロール可能状態へのアニメーション */
+      body.overflow-animate {
+        max-height: 10000px;
+        overflow: auto !important; /* スクロール有効 */
+      }
+
+      /* ローディング完了時のbody */
+      body.scroll-enabled {
+        overflow: auto !important;
+        max-height: none !important;
+      }
+
+      /* ローディングコンテナ - 完了時 */
+      .loading-container.loading-complete {
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+        background-color: rgba(139, 139, 139, 0.8);
+        transition: backdrop-filter 0.5s ease-out,
+          background-color 0.5s ease-out;
+      }
+
+      /* ローディングコンテナ - フェードアウト時 */
+      .loading-container.fadeout-exit {
+        opacity: 0;
+        transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+          background-color 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+          backdrop-filter 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+          -webkit-backdrop-filter 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+        background-color: rgba(139, 139, 139, 0);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+      }
+
+      /* ローディングコンテンツ */
+      .loading-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        max-width: 500px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      /* ローディングコンテナ */
+      .loading-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        pointer-events: auto;
+        background-color: rgba(139, 139, 139, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      /* メインタイトル */
+      .loading-title {
+        color: white;
+        font-size: 48px;
+        font-weight: 500;
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 1.5s ease-out 0.5s forwards;
+        text-align: center;
+        width: 100%;
+        filter: blur(10px);
+        transition: filter 0.5s ease-out;
+      }
+
+      /* タイトル - ローディング完了時 */
+      .loading-title.loading-complete {
+        filter: blur(0px);
+      }
+
+      /* サブタイトル */
+      .loading-subtitle {
+        color: #e0e0e0;
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0;
+        text-align: center;
+        width: 100%;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        transition: opacity 1s ease-out;
+      }
+
+      /* サブタイトル - フェードアウト時 */
+      .loading-subtitle.fade-out {
+        opacity: 0;
+      }
+
+      /* プログレスバー */
+      .loading-bar {
+        width: 300px;
+        height: 4px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+        transition: opacity 1s ease-out;
+      }
+
+      /* プログレスバー - フェードアウト時 */
+      .loading-bar.fade-out {
+        opacity: 0;
+      }
+
+      /* プログレスバーの進捗 */
+      .loading-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #fff, #e0e0e0, #fff);
+        border-radius: 2px;
+        width: 0%;
+        animation: loadingProgress 3s ease-out forwards;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      }
+
+      /* パーセンテージ表示 */
+      .loading-percentage {
+        color: white;
+        font-size: 16px;
+        margin-top: 15px;
+        opacity: 0;
+        text-align: center;
+        width: 100%;
+        transition: opacity 1s ease-out;
+      }
+
+      /* パーセンテージ - フェードアウト時 */
+      .loading-percentage.fade-out {
+        opacity: 0;
+      }
+
+      /* アニメーション定義 */
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes loadingProgress {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* スクロール指示器 */
+      .scroll-indicator {
+        margin-top: 30px;
+        text-align: center;
+        opacity: 0;
+        animation: fadeIn 1s ease-out forwards;
+      }
+
+      .scroll-indicator .scroll-arrow {
+        font-size: 32px;
+        color: white;
+        margin-bottom: 10px;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      .scroll-indicator p {
+        color: white;
+        font-size: 16px;
+        margin: 0;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* 矢印コンテナ */
+      .arrow-center {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 10vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        z-index: 10001;
+      }
+
+      /* ローディング矢印 */
+      .loading-arrow {
+        font-size: 32px;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: bounceArrow 1.5s infinite;
+        font-weight: 300;
+        letter-spacing: 0;
+        font-family: inherit;
+      }
+
+      /* 矢印 - 表示時 */
+      .loading-arrow.visible {
+        opacity: 1;
+      }
+
+      /* 矢印バウンスアニメーション */
+      @keyframes bounceArrow {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(18px);
+        }
+      }
+
+      /* レスポンシブ対応 */
+      @media (max-width: 768px) {
+        .loading-title {
+          font-size: 36px;
+        }
+
+        .loading-subtitle {
+          font-size: 16px;
+        }
+
+        .loading-bar {
+          width: 250px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .loading-title {
+          font-size: 28px;
+        }
+
+        .loading-subtitle {
+          font-size: 14px;
+        }
+
+        .loading-bar {
+          width: 200px;
+        }
+      }
+
+      /* キャンバス - フェードアウト時 */
+      canvas.fadeout-exit {
+        opacity: 0 !important;
+        transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ローディング画面 -->
+    <div class="loading-container" id="loadingContainer">
+      <div class="loading-content">
+        <h1 class="loading-title">Portfolio</h1>
+        <p class="loading-subtitle">Loading...</p>
+        <div class="loading-bar">
+          <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+        <div class="loading-percentage" id="loadingPercentage">0%</div>
+      </div>
+      <div class="arrow-center">
+        <span class="loading-arrow" id="loadingArrow">↓</span>
+      </div>
+    </div>
+
+    <!-- script.jsを最後に配置 -->
+    <script src="script.js"></script>
+
+    <!-- ローディング制御スクリプト -->
+    <script>
+      // ローディング進捗の更新
+      let progress = 0;
+      let loadingCompleted = false;
+      const progressBar = document.getElementById("loadingProgress");
+      const percentageText = document.getElementById("loadingPercentage");
+
+      const updateProgress = () => {
+        progress += 1;
+        const percentage = Math.min(progress, 100);
+
+        if (percentageText) {
+          percentageText.textContent = percentage + "%";
+        }
+
+        if (progress < 100) {
+          setTimeout(updateProgress, 30); // 3秒で100%になるように30ms間隔
+        } else {
+          // ローディング完了
+          console.log("ローディング完了！");
+          loadingCompleted = true;
+          // ローディングコンテナのぼかしを除去
+          const loadingContainer = document.getElementById("loadingContainer");
+          if (loadingContainer) {
+            loadingContainer.classList.add("loading-complete");
+            document.body.classList.add("overflow-animate");
+            setTimeout(() => {
+              document.body.style.overflow = "auto";
+              document.body.style.maxHeight = "none";
+              console.log("スクロール可能になりました");
+            }, 1600);
+          }
+          // Portfolioテキストのぼかしを除去
+          const loadingTitle = document.querySelector(".loading-title");
+          if (loadingTitle) {
+            loadingTitle.classList.add("loading-complete");
+          }
+
+          // 1秒後にLoading...テキストと100%テキストとゲージを同時にフェードアウト
+          setTimeout(() => {
+            const loadingSubtitle = document.querySelector(".loading-subtitle");
+            const loadingBar = document.querySelector(".loading-bar");
+
+            if (loadingSubtitle) {
+              loadingSubtitle.style.opacity = "0";
+            }
+            if (loadingBar) {
+              loadingBar.style.opacity = "0";
+            }
+            if (percentageText) {
+              percentageText.style.opacity = "0";
+            }
+
+            // フェードアウト完了後（1秒後）に矢印を表示
+            setTimeout(() => {
+              const loadingArrow = document.getElementById("loadingArrow");
+              if (loadingArrow) {
+                loadingArrow.classList.add("visible");
+                console.log("矢印を表示しました");
+              }
+              // スクロールを確実に有効にする
+              document.body.style.overflow = "auto";
+              document.body.style.maxHeight = "none";
+              document.body.classList.add("scroll-enabled");
+              console.log("最終的にスクロールを有効にしました");
+            }, 1000);
+          }, 1000);
+        }
+      };
+
+      // スクロールイベントリスナー
+      let hasScrolled = false;
+
+      // マウスホイールイベント
+      window.addEventListener("wheel", function (event) {
+        console.log("ホイールイベント発火");
+        handleScroll();
+      });
+
+      // キーボードイベント（矢印キー、スペースキー、PageDown）
+      window.addEventListener("keydown", function (event) {
+        if (
+          event.key === "ArrowDown" ||
+          event.key === " " ||
+          event.key === "PageDown"
+        ) {
+          console.log("キーボードイベント発火:", event.key);
+          handleScroll();
+        }
+      });
+
+      // タッチイベント（モバイル用）
+      window.addEventListener("touchstart", function (event) {
+        console.log("タッチイベント発火");
+        handleScroll();
+      });
+
+      // スクロール処理の共通関数
+      function handleScroll() {
+        console.log("スクロール処理開始");
+        console.log("loadingCompleted:", loadingCompleted);
+        console.log("hasScrolled:", hasScrolled);
+
+        if (loadingCompleted && !hasScrolled) {
+          console.log("ページ遷移を開始します");
+          hasScrolled = true;
+          sessionStorage.setItem("loadingCompleted", "true");
+
+          // 元々アクセスしようとしていたページを取得
+          const targetPage =
+            sessionStorage.getItem("targetPage") || "index.html";
+          console.log("遷移先:", targetPage);
+
+          // フェードアウトしてから遷移
+          const loadingContainer = document.getElementById("loadingContainer");
+          const canvas = document.querySelector("canvas");
+          if (loadingContainer) {
+            loadingContainer.classList.add("fadeout-exit");
+            if (canvas) {
+              canvas.classList.add("fadeout-exit");
+            }
+            setTimeout(() => {
+              console.log(targetPage + "に遷移します");
+              window.location.href = targetPage;
+            }, 1200);
+          } else {
+            console.log("loadingContainerが見つからないため、直接遷移します");
+            window.location.href = targetPage;
+          }
+        }
+      }
+
+      // ローディング開始
+      setTimeout(updateProgress, 500);
+
+      // フェードイン制御
+      setTimeout(() => {
+        const loadingSubtitle = document.querySelector(".loading-subtitle");
+        if (loadingSubtitle) {
+          loadingSubtitle.style.opacity = "1";
+        }
+      }, 2000);
+
+      setTimeout(() => {
+        const percentageText = document.getElementById("loadingPercentage");
+        if (percentageText) {
+          percentageText.style.opacity = "1";
+        }
+      }, 500);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My PortFolio</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="embed.js"></script>
+      <script>
+      // ページが直接アクセスされた場合のみ、loading.htmlにリダイレクト
+      if ((window.location.pathname.endsWith('/index.html') || window.location.pathname.endsWith('/')) && 
+          !sessionStorage.getItem('loadingCompleted') && 
+          document.referrer === '') {
+        sessionStorage.setItem('targetPage', 'index.html');
+        window.location.href = '/loading.html';
+      }
+      
+      // リロード時にローディング画面を再表示
+      window.addEventListener('beforeunload', function() {
+        sessionStorage.removeItem('loadingCompleted');
+      });
+    </script>
+</head>
+
+<body>
+  <!-- メインコンテンツ -->
+  <section>
+    <div class="header-container">
+      <h2 class="logo">Portfolio</h2>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="profile.html">プロフィール</a></li>
+          <li><a href="#work">作品</a></li>
+          <li>
+            <a href="https://www.instagram.com/tsugeshin/" class="link-button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="button-image">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/shintaro0127" class="link-button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="button-image">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/tsugeshin_127" class="link-button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="button-image">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <section id="news" class="news-section">
+    <div class="news-container fade-in">
+      <h2 class="slide-in-left">お知らせ</h2>
+      <ul class="news-list">
+        <li>
+          <span class="date">2025.07.06</span>
+          <span class="text">ポートフォリオサイトを開設しました！</span>
+        </li>
+        <li>
+          <span class="date">2025.06.30</span>
+          <span class="text">Instagramで新しい投稿を公開しました</span>
+        </li>
+        <li>
+          <span class="date">2025.06.29</span>
+          <span class="text">X（旧Twitter）を投稿しました</span>
+        </li>
+      </ul>
+      <p class="news-more"><a href="#" class="news-more-link">他のお知らせを見る→</a></p>
+    </div>
+  </section>
+  <section id="instagram" class="instagram-section">
+    <div class="instagram-container fade-in">
+      <h3 class="slide-in-left">Instagram</h3>
+      <div class="scroll-container">
+        <button class="scroll-btn prev" onclick="scrollInstagram('left')">‹</button>
+        <div class="instagram-row">
+          <iframe src="https://www.instagram.com/p/DKBHhqHzkHy/embed/captioned" width="500" height="600" frameborder="0"
+            scrolling="yes" allowtransparency="true" allow="encrypted-media" class="instagram-embed"></iframe>
+          <iframe src="https://www.instagram.com/p/DKBIZbWTl1k/embed/captioned" width="500" height="600" frameborder="0"
+            scrolling="yes" allowtransparency="true" allow="encrypted-media" class="instagram-embed"></iframe>
+          <iframe src="https://www.instagram.com/p/DFz8Vciy8C8/embed/captioned" width="500" height="600" frameborder="0"
+            scrolling="yes" allowtransparency="true" allow="encrypted-media" class="instagram-embed"></iframe>
+        </div>
+        <button class="scroll-btn next" onclick="scrollInstagram('right')">›</button>
+        <script async src="//www.instagram.com/embed.js"></script>
+      </div>
+    </div>
+  </section>
+  <section id="X" class="X-section">
+    <div class="X-container fade-in">
+      <h4 class="slide-in-left">X</h4>
+      <div class="scroll-container">
+        <button class="scroll-btn prev" onclick="scrollX('left')">‹</button>
+        <div class="X-row">
+          <blockquote class="twitter-tweet">
+            <p lang="ja" dir="ltr">
+              ポートフォリオサイトをリニューアルしました！<br>新しいデザインと機能を追加して、より使いやすくなりました。<br>作品の閲覧やSNSでの共有が簡単になりました。<br><br>ぜひチェックしてみてください！<a
+                href="https://twitter.com/hashtag/%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA?src=hash&amp;ref_src=twsrc%5Etfw">#ポートフォリオ</a><a
+                href="https://twitter.com/hashtag/%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3?src=hash&amp;ref_src=twsrc%5Etfw">#デザイン</a>
+              <a href="https://t.co/iFdcjcpdp9">pic.twitter.com/iFdcjcpdp9</a></p>&mdash; つげしん （しんたろう）@LiT!
+            (@tsugeshin_LiT) <a
+              href="https://twitter.com/tsugeshin_LiT/status/1906302553979043969?ref_src=twsrc%5Etfw">2025年3月30日</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+          <blockquote class="twitter-tweet">
+            <p lang="ja" dir="ltr">新しい作品をInstagramで公開しました！<br>デザインの制作過程やアイデアの源泉についても投稿しています。<br>ぜひご覧ください✨<br><br> <a
+                href="https://twitter.com/hashtag/Instagram?src=hash&amp;ref_src=twsrc%5Etfw">#Instagram</a> <a
+                href="https://t.co/jVoAFFIBOs">pic.twitter.com/jVoAFFIBOs</a></p>&mdash; つげしん (@tsugeshin_127) <a
+              href="https://twitter.com/tsugeshin_127/status/1941475260525838356?ref_src=twsrc%5Etfw">2025年7月5日</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+          <blockquote class="twitter-tweet">
+            <p lang="ja" dir="ltr">
+              X（旧Twitter）でデザインや開発に関する情報発信を開始しました！<br>最新のトレンドや技術についても共有していきます。<br>フォローよろしくお願いします！<br> <a
+                href="https://twitter.com/hashtag/デザイン?src=hash&amp;ref_src=twsrc%5Etfw">#デザイン</a> <a
+                href="https://twitter.com/hashtag/%E9%96%8B%E7%99%BA?src=hash&amp;ref_src=twsrc%5Etfw">#開発</a> <a
+                href="https://t.co/u8L91sAcQt">pic.twitter.com/u8L91sAcQt</a></p>&mdash; つげしん （しんたろう）@LiT!
+            (@tsugeshin_LiT) <a
+              href="https://twitter.com/tsugeshin_LiT/status/1931586630491738422?ref_src=twsrc%5Etfw">2025年6月8日</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+        <button class="scroll-btn next" onclick="scrollX('right')">›</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="share-buttons">
+        <a href="#" class="share-btn twitter" onclick="shareToTwitter()" title="Twitterで共有">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+          </svg>
+        </a>
+        <a href="#" class="share-btn facebook" onclick="shareToFacebook()" title="Facebookで共有">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+        </a>
+        <a href="#" class="share-btn line" onclick="shareToLine()" title="LINEで共有">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+          </svg>
+        </a>
+        <a href="#" class="share-btn instagram" onclick="shareToInstagram()" title="Instagramで共有">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a>
+        <a href="#" class="share-btn kakao" onclick="shareToKakao()" title="KakaoTalkで共有">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3c5.799 0 10.5 3.664 10.5 8.185 0 4.52-4.701 8.184-10.5 8.184a13.5 13.5 0 0 1-1.727-.11l-4.408 2.883c-.501.265-.678.236-.472-.413l.892-3.678c-2.88-1.46-5.183-3.668-5.183-6.666C1.5 6.665 6.201 3 12 3z" />
+          </svg>
+        </a>
+        <a href="#" class="share-btn weibo" onclick="shareToWeibo()" title="Weiboで共有">
+          <svg role="img" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+            <title>Sina Weibo</title>
+            <path d="M12 0C5.373 0 0 4.62 0 10.312c0 3.25 1.95 5.97 5.25 7.75l-.6 2.25c-.1.37.26.68.6.5l2.7-1.2c1.2.23 2.45.35 3.75.35 6.627 0 12-4.62 12-10.313C24 4.62 18.627 0 12 0z" fill="#e6162d"/>
+            <path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z" fill="#fff"/>
+          </svg>
+        </a>
+        <a href="#" class="share-btn reddit" onclick="shareToReddit()" title="Redditで共有">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z" />
+          </svg>
+        </a>
+        <button class="share-btn copy" onclick="copyToClipboard()" title="URLをコピー">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+          </svg>
+        </button>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2025 Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- トップに戻るボタン -->
+  <button class="back-to-top" onclick="scrollToTop()" title="トップに戻る">
+    ↑
+  </button>
+  </div>
+</body>
+
+</html>

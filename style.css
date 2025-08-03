@@ -1,0 +1,1475 @@
+/* ===== 基本設定 ===== */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "HanziPen TC", sans-serif;
+  background-color: #8b8b8b;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== ローディング画面 ===== */
+.loading-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  pointer-events: auto;
+  background-color: rgba(139, 139, 139, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.loading-container.fade-out {
+  opacity: 0;
+  transition: opacity 1s ease-out;
+  pointer-events: none;
+}
+
+/* ローディングタイトル */
+.loading-title {
+  color: white;
+  font-size: 48px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.5s ease-out 0.5s forwards;
+}
+
+/* フェードインアップアニメーション */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* スクロール矢印 */
+.scroll-arrow {
+  font-size: 32px;
+  color: white;
+  margin-top: 40px;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: bounceArrow 1.5s infinite;
+  text-align: center;
+  width: 100%;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.scroll-arrow.visible {
+  opacity: 1;
+}
+
+/* 矢印フェードインアニメーション */
+@keyframes fadeInArrow {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 矢印バウンスアニメーション */
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ===== メインコンテンツ ===== */
+.main-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.main-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ファーストビュー */
+.fv {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* p5.jsキャンバス */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* メインタイトル */
+.container h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: 500;
+  text-align: center;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.5s ease-out 0.5s forwards;
+  z-index: 10;
+  position: relative;
+}
+
+/* メインスクロール矢印 */
+.main-scroll-arrow.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* メイン矢印フェードインアニメーション */
+@keyframes fadeInMainArrow {
+  to {
+    opacity: 1;
+  }
+}
+
+/* メイン矢印バウンスアニメーション */
+@keyframes bounceMain {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* メインタイトル非表示 */
+.container h1.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== ヘッダー ===== */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 100px;
+  background-color: rgba(139, 139, 139, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+/* ナビゲーション */
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+  align-items: center;
+}
+
+/* Xアイコン */
+.x_icon {
+  color: white;
+}
+
+/* 通常のナビゲーションリンク */
+.nav a:not(.link-button) {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav a:not(.link-button):hover {
+  color: #e0e0e0;
+}
+
+/* 通常のナビゲーションリンクの下線アニメーション */
+.nav a:not(.link-button)::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+
+.nav a:not(.link-button):hover::after {
+  width: 100%;
+}
+
+/* SNSリンクの特別スタイル */
+.nav a.link-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s ease;
+  color: white !important;
+  text-decoration: none !important;
+}
+
+.nav a.link-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white !important;
+}
+
+.nav a.link-button::after {
+  display: none !important;
+}
+
+/* SNSリンクのSVGアイコン */
+.nav a.link-button .button-image {
+  width: 24px !important;
+  height: 24px !important;
+  transition: transform 0.3s ease;
+  fill: currentColor !important;
+  color: white !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.nav a.link-button:hover .button-image {
+  transform: scale(1.1);
+}
+
+/* ===== お知らせセクション ===== */
+.news-section {
+  padding: 100px 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 50px 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.news-container h2 {
+  color: white;
+  font-size: 36px;
+  font-weight: 500;
+  margin-top: 100px;
+  text-align: center;
+}
+
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.news-list li {
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.news-list li:last-child {
+  border-bottom: none;
+}
+
+.news-list .date {
+  font-weight: 500;
+  margin-right: 20px;
+  min-width: 100px;
+  color: #e0e0e0;
+}
+
+.news-list .text {
+  flex: 1;
+}
+
+.news-list .date {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.news-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.news-more-link {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.news-more-link:hover {
+  color: #e0e0e0;
+}
+
+/* ===== Instagramセクション ===== */
+.instagram-section {
+  padding: 100px 50px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.instagram-container h3 {
+  color: white;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.instagram-row {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.instagram-row::-webkit-scrollbar {
+  display: none;
+}
+
+.instagram-row iframe {
+  flex-shrink: 0;
+  border-radius: 10px;
+  width: 500px !important;
+  height: 600px !important;
+  min-width: 500px;
+  min-height: 600px;
+}
+
+/* ===== X（Twitter）セクション ===== */
+.X-section {
+  padding: 100px 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 50px 0;
+}
+
+.X-container h4 {
+  color: white;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.X-row {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.X-row::-webkit-scrollbar {
+  display: none;
+}
+
+.X-container .twitter-tweet {
+  flex-shrink: 0;
+  margin: 0 !important;
+  border-radius: 10px;
+}
+
+/* ===== スクロールボタン ===== */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.scroll-btn.prev {
+  left: 20px;
+  transform: translateY(-50%);
+}
+
+.scroll-btn.next {
+  right: 20px;
+  left: auto;
+  transform: translateY(-50%);
+}
+
+.scroll-container {
+  position: relative;
+}
+
+/* ===== フッター ===== */
+footer {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 50px 0;
+  margin-top: 50px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-copyright {
+  color: white;
+  margin-top: 30px;
+}
+
+/* ===== シェアボタン ===== */
+.share-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  text-decoration: none;
+  color: white;
+}
+
+.share-btn:hover {
+  transform: scale(1.1);
+}
+
+/* 各SNSの背景色 */
+.share-btn.twitter {
+  background: #1da1f2;
+}
+
+.share-btn.facebook {
+  background: #1877f2;
+}
+
+.share-btn.line {
+  background: #00b900;
+}
+
+.share-btn.instagram {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+}
+
+.share-btn.copy {
+  background: #666;
+}
+
+.share-btn.copy:hover {
+  background: #888;
+}
+
+.share-btn.kakao {
+  background: #fee500;
+  color: #000;
+}
+
+.share-btn.weibo {
+  background: #e6162d;
+}
+
+.share-btn.reddit {
+  background: #ff4500;
+}
+
+/* ===== トップに戻るボタン ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-to-top:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-5px);
+}
+
+/* パルスアニメーション */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== アニメーション ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.slide-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.slide-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Twitter埋め込みのスタイル調整 */
+.X-container .twitter-tweet {
+  margin: 0 !important;
+  border-radius: 10px;
+}
+
+/* ===== プロフィールページ ===== */
+.profile-section {
+  padding: 100px 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 50px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.profile-container h2 {
+  color: white;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.profile-content {
+  display: flex;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 15;
+}
+
+.profile-text {
+  flex: 1;
+}
+
+.profile-name {
+  color: white;
+  font-size: 48px;
+  font-weight: 500;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+  position: relative;
+}
+
+.profile-name-en {
+  color: #e0e0e0;
+  font-size: 24px;
+  margin: 0 0 20px 0;
+  font-weight: 400;
+}
+
+.profile-reading {
+  color: #ccc;
+  font-size: 18px;
+  margin: 5px 0;
+  font-weight: 400;
+}
+
+.profile-details {
+  margin-top: 30px;
+}
+
+.profile-details p {
+  color: white;
+  font-size: 18px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.profile-details strong {
+  color: #e0e0e0;
+  font-weight: 500;
+}
+
+.profile-image {
+  flex-shrink: 0;
+  width: 300px;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* メッセージセクション */
+.message-section {
+  padding: 100px 50px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin: 50px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.message-container h3 {
+  color: white;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.message-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 15;
+}
+
+.message-text {
+  color: white;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.hobby-section,
+.favorite-section,
+.current-section,
+.dream-section {
+  margin-bottom: 30px;
+  padding: 25px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hobby-section h4,
+.favorite-section h4,
+.current-section h4,
+.dream-section h4 {
+  color: #e0e0e0;
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 15px 0;
+}
+
+.hobby-section p,
+.favorite-section p,
+.current-section p,
+.dream-section p {
+  color: white;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* SNSセクション */
+.sns-section {
+  padding: 100px 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 50px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.sns-container h4 {
+  color: white;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sns-intro {
+  color: white;
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.sns-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 15;
+}
+
+.sns-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.3s ease;
+  padding: 20px;
+  border-radius: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  min-width: 120px;
+}
+
+.sns-link:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sns-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.sns-link span {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ===== レスポンシブデザイン ===== */
+
+/* タブレット */
+@media (max-width: 1024px) {
+  .header-container {
+    padding: 15px 30px;
+  }
+
+  .nav ul {
+    gap: 25px;
+  }
+
+  .news-section,
+  .instagram-section,
+  .X-section,
+  .profile-section,
+  .message-section,
+  .sns-section {
+    padding: 80px 40px;
+  }
+
+  .instagram-row iframe {
+    width: 400px;
+    height: 500px;
+  }
+
+  .X-container .twitter-tweet {
+    width: 400px;
+  }
+
+  .profile-content {
+    gap: 30px;
+  }
+
+  .profile-name {
+    font-size: 36px;
+  }
+
+  .profile-name-en {
+    font-size: 20px;
+  }
+
+  .profile-image {
+    width: 250px;
+  }
+
+  .profile-photo {
+    height: 350px;
+  }
+
+  .sns-links {
+    gap: 20px;
+  }
+
+  .sns-link {
+    min-width: 100px;
+    padding: 15px;
+  }
+}
+
+/* スマホ（大） */
+@media (max-width: 768px) {
+  .container h1 {
+    font-size: 36px;
+  }
+
+  .header-container {
+    padding: 15px 20px;
+    left: -20px;
+  }
+
+  .nav ul {
+    gap: 20px;
+  }
+
+  .news-section,
+  .instagram-section,
+  .X-section,
+  .profile-section,
+  .message-section,
+  .sns-section {
+    padding: 50px 20px;
+    margin: 30px 0;
+  }
+
+  .news-container h2,
+  .instagram-container h3,
+  .X-container h4,
+  .profile-container h2,
+  .message-container h3,
+  .sns-container h4 {
+    font-size: 28px;
+  }
+
+  .news-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .news-list .date {
+    margin-bottom: 10px;
+  }
+
+  .instagram-row {
+    gap: 20px;
+  }
+
+  .instagram-row iframe {
+    width: 300px;
+    height: 400px;
+  }
+
+  .X-row {
+    gap: 20px;
+  }
+
+  .X-container .twitter-tweet {
+    width: 300px;
+  }
+
+  .scroll-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  /* プロフィールページのスマホ対応 */
+  .profile-content {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .profile-name {
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+
+  .profile-name-en {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .profile-reading {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .profile-image {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .profile-photo {
+    height: 280px;
+    border-radius: 12px;
+  }
+
+  .profile-details {
+    margin-top: 20px;
+  }
+
+  .profile-details p {
+    font-size: 16px;
+    margin: 8px 0;
+    text-align: center;
+  }
+
+  .message-text {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .hobby-section,
+  .favorite-section,
+  .current-section,
+  .dream-section {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+
+  .hobby-section h4,
+  .favorite-section h4,
+  .current-section h4,
+  .dream-section h4 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .hobby-section p,
+  .favorite-section p,
+  .current-section p,
+  .dream-section p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .sns-links {
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .sns-link {
+    min-width: 80px;
+    padding: 15px 10px;
+    border-radius: 12px;
+  }
+
+  .sns-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sns-link span {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+}
+
+/* スマホ（中） */
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 28px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 20px;
+    left: -10px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav ul {
+    gap: 15px;
+  }
+
+  .nav a .button-image {
+    width: 20px;
+    height: 20px;
+  }
+
+  .news-section,
+  .instagram-section,
+  .X-section,
+  .profile-section,
+  .message-section,
+  .sns-section {
+    padding: 30px 15px;
+    margin: 20px 0;
+  }
+
+  .news-container h2,
+  .instagram-container h3,
+  .X-container h4,
+  .profile-container h2,
+  .message-container h3,
+  .sns-container h4 {
+    font-size: 24px;
+  }
+
+  .news-list li {
+    font-size: 14px;
+  }
+
+  .instagram-row iframe {
+    width: 250px;
+    height: 350px;
+  }
+
+  /* プロフィールページの小さいスマホ対応 */
+  .profile-content {
+    gap: 25px;
+  }
+
+  .profile-name {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .profile-name-en {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .profile-reading {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .profile-image {
+    max-width: 250px;
+  }
+
+  .profile-photo {
+    height: 250px;
+  }
+
+  .profile-details {
+    margin-top: 15px;
+  }
+
+  .profile-details p {
+    font-size: 14px;
+    margin: 6px 0;
+    text-align: center;
+  }
+
+  .message-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .hobby-section,
+  .favorite-section,
+  .current-section,
+  .dream-section {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .hobby-section h4,
+  .favorite-section h4,
+  .current-section h4,
+  .dream-section h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .hobby-section p,
+  .favorite-section p,
+  .current-section p,
+  .dream-section p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .sns-links {
+    gap: 10px;
+  }
+
+  .sns-link {
+    min-width: 70px;
+    padding: 12px 8px;
+  }
+
+  .sns-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sns-link span {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+
+  .share-buttons {
+    gap: 10px;
+  }
+
+  .share-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .back-to-top {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ（小） */
+@media (max-width: 375px) {
+  .container h1 {
+    font-size: 24px;
+  }
+
+  .header-container {
+    padding: 10px 15px;
+    left: -5px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav ul {
+    gap: 12px;
+  }
+
+  .nav a:not(.link-button) {
+    font-size: 14px;
+  }
+
+  .nav a .button-image {
+    width: 18px;
+    height: 18px;
+  }
+
+  .news-section,
+  .instagram-section,
+  .X-section,
+  .profile-section,
+  .message-section,
+  .sns-section {
+    padding: 25px 10px;
+    margin: 15px 0;
+  }
+
+  .news-container h2,
+  .instagram-container h3,
+  .X-container h4,
+  .profile-container h2,
+  .message-container h3,
+  .sns-container h4 {
+    font-size: 20px;
+  }
+
+  .news-list li {
+    font-size: 13px;
+    padding: 15px 0;
+  }
+
+  .instagram-row iframe {
+    width: 220px;
+    height: 300px;
+  }
+
+  .X-container .twitter-tweet {
+    width: 220px;
+  }
+
+  .scroll-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .share-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .back-to-top {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+
+  /* プロフィールページの超小さいスマホ対応 */
+  .profile-content {
+    gap: 20px;
+  }
+
+  .profile-name {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .profile-name-en {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .profile-reading {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .profile-image {
+    max-width: 220px;
+  }
+
+  .profile-photo {
+    height: 220px;
+  }
+
+  .profile-details {
+    margin-top: 12px;
+  }
+
+  .profile-details p {
+    font-size: 12px;
+    margin: 5px 0;
+    text-align: center;
+  }
+
+  .message-text {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .hobby-section,
+  .favorite-section,
+  .current-section,
+  .dream-section {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hobby-section h4,
+  .favorite-section h4,
+  .current-section h4,
+  .dream-section h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .hobby-section p,
+  .favorite-section p,
+  .current-section p,
+  .dream-section p {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .sns-links {
+    gap: 8px;
+  }
+
+  .sns-link {
+    min-width: 60px;
+    padding: 10px 6px;
+  }
+
+  .sns-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sns-link span {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+}
+
+/* スマホ（超小） */
+@media (max-width: 320px) {
+  .container h1 {
+    font-size: 20px;
+  }
+
+  .header-container {
+    padding: 8px 10px;
+    left: 0;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .nav ul {
+    gap: 10px;
+  }
+
+  .nav a:not(.link-button) {
+    font-size: 12px;
+  }
+
+  .nav a .button-image {
+    width: 16px;
+    height: 16px;
+  }
+
+  .news-section,
+  .instagram-section,
+  .X-section {
+    padding: 20px 8px;
+    margin: 10px 0;
+  }
+
+  .news-container h2,
+  .instagram-container h3,
+  .X-container h4 {
+    font-size: 18px;
+  }
+
+  .news-list li {
+    font-size: 12px;
+    padding: 12px 0;
+  }
+
+  .instagram-row iframe {
+    width: 200px;
+    height: 280px;
+  }
+
+  .X-container .twitter-tweet {
+    width: 200px;
+  }
+
+  .scroll-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .share-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
